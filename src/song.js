@@ -1,0 +1,3 @@
+// Public-domain melody: Twinkle, Twinkle, Little Star. Original synthesized guide tone.
+const phrases=[[[60,60,67,67,69,69,67],'一閃一閃亮晶晶'],[[65,65,64,64,62,62,60],'滿天都是小星星'],[[67,67,65,65,64,64,62],'掛在天上放光明'],[[67,67,65,65,64,64,62],'好像許多小眼睛'],[[60,60,67,67,69,69,67],'一閃一閃亮晶晶'],[[65,65,64,64,62,62,60],'滿天都是小星星']];
+export function makeSong(bpm=100,shift=0){let time=0;const notes=[];const beat=60/bpm;phrases.forEach(([p,lyric],line)=>p.forEach((m,i)=>{const duration=beat*(i===6?2:1);notes.push({midi:m+shift,start:time,end:time+duration,duration,lyric,char:lyric[i],line});time+=duration;}));return {notes,duration:time};}
